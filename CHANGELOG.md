@@ -1,3 +1,9 @@
+## [5.11.2](https://github.com/dargmuesli/github-actions/compare/5.11.1...5.11.2) (2026-12-04)
+
+### Bug Fixes
+
+* **docker:** always publish the major tag ([#133](https://github.com/dargmuesli/github-actions/issues/133)) ([def9dd2](https://github.com/dargmuesli/github-actions/commit/def9dd236bba5d3c74c975eaaf5f2acf3035a8b5))
+
 ## [5.11.1](https://github.com/dargmuesli/github-actions/compare/5.11.0...5.11.1) (2026-11-27)
 
 ### Bug Fixes
