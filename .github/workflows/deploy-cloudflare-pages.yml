@@ -25,7 +25,6 @@ jobs:
     permissions:
       contents: read
       deployments: write
-      pull-requests: write
     runs-on: ubuntu-latest
     steps:
       - name: Download build artifact
@@ -38,28 +37,9 @@ jobs:
       - name: Install Wrangler v4
         run: npm install --save-dev wrangler@4
       - name: Publish to Cloudflare Pages
-        id: publish
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
           accountId: ${{ inputs.ACCOUNT_ID }}
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           command: pages deploy ${{ inputs.DIRECTORY || '.' }} --branch ${{ inputs.BRANCH }} --project-name=${{ inputs.PROJECT_NAME }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-      - name: Comment preview URL
-        if: github.event_name == 'pull_request'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          MARKER: '<!-- dargmuesli/github-actions deploy-cloudflare-pages -->'
-          PULL_REQUEST: ${{ github.event.pull_request.number }}
-          REPOSITORY: ${{ github.repository }}
-          SHA: ${{ github.event.pull_request.head.sha }}
-          URL: ${{ steps.publish.outputs.deployment-url }}
-        run: |
-          body="$MARKER
-          Preview of $SHA is available at $URL"
-          id=$(gh api --paginate "repos/$REPOSITORY/issues/$PULL_REQUEST/comments" --jq ".[] | select(.body | startswith(\"$MARKER\")) | .id" | head -n 1)
-          if [ -n "$id" ]; then
-            gh api --method PATCH "repos/$REPOSITORY/issues/comments/$id" --field body="$body" > /dev/null
-          else
-            gh api --method POST "repos/$REPOSITORY/issues/$PULL_REQUEST/comments" --field body="$body" > /dev/null
-          fi
