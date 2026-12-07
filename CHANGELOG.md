@@ -1,3 +1,13 @@
+## [6.0.0-beta.9](https://github.com/dargmuesli/github-actions/compare/6.0.0-beta.8...6.0.0-beta.9) (2026-12-07)
+
+### ⚠ BREAKING CHANGES
+
+* **deploy:** comment preview url on pull requests (#137)
+
+### Features
+
+* **deploy:** comment preview url on pull requests ([#137](https://github.com/dargmuesli/github-actions/issues/137)) ([14e179c](https://github.com/dargmuesli/github-actions/commit/14e179c7ace79db08829cc155a1ff7c15228001b))
+
 ## [6.0.0-beta.8](https://github.com/dargmuesli/github-actions/compare/6.0.0-beta.7...6.0.0-beta.8) (2026-12-07)
 
 ### Bug Fixes
