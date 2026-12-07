@@ -1,3 +1,10 @@
+## [6.0.0-beta.8](https://github.com/dargmuesli/github-actions/compare/6.0.0-beta.7...6.0.0-beta.8) (2026-12-07)
+
+### Bug Fixes
+
+* **docker:** always publish the major tag ([#133](https://github.com/dargmuesli/github-actions/issues/133)) ([def9dd2](https://github.com/dargmuesli/github-actions/commit/def9dd236bba5d3c74c975eaaf5f2acf3035a8b5))
+* **release:** skip app token without private key ([#135](https://github.com/dargmuesli/github-actions/issues/135)) ([c3f6336](https://github.com/dargmuesli/github-actions/commit/c3f633697944e374fb6e057f192ed466d8aaf2bf))
+
 ## [6.0.0-beta.7](https://github.com/dargmuesli/github-actions/compare/6.0.0-beta.6...6.0.0-beta.7) (2026-11-27)
 
 ### Features
