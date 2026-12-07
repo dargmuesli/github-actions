@@ -1,3 +1,9 @@
+## [6.0.0-beta.10](https://github.com/dargmuesli/github-actions/compare/6.0.0-beta.9...6.0.0-beta.10) (2026-12-07)
+
+### Bug Fixes
+
+* **deploy:** drop pull request preview comment ([#138](https://github.com/dargmuesli/github-actions/issues/138)) ([6161319](https://github.com/dargmuesli/github-actions/commit/616131989a567b4087df48b6cd74e10bd1c67826))
+
 ## [6.0.0-beta.9](https://github.com/dargmuesli/github-actions/compare/6.0.0-beta.8...6.0.0-beta.9) (2026-12-07)
 
 ### ⚠ BREAKING CHANGES
