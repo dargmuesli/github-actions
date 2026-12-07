@@ -58,10 +58,12 @@ jobs:
       attestations: write
       id-token: write
       packages: write
+    env:
+      HAS_GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY != '' }} # step conditions cannot read secrets; dependabot and fork pull requests get none, so they must skip the app token and fall back to the github token
     steps:
       - name: Create app token
         id: app-token
-        if: inputs.GH_APP_ID != ''
+        if: inputs.GH_APP_ID != '' && env.HAS_GH_APP_PRIVATE_KEY == 'true'
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
           client-id: ${{ inputs.GH_APP_ID }}
@@ -112,7 +114,7 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
             type=semver,pattern={{version}},value=${{ inputs.TAG }}
             type=semver,pattern={{major}}.{{minor}},value=${{ inputs.TAG }}
-            type=semver,pattern={{major}},enable=${{ !startsWith(github.ref, 'refs/tags/0.') }},value=${{ inputs.TAG }}
+            type=semver,pattern={{major}},value=${{ inputs.TAG }}
 
       - name: Build for smoke test
         if: inputs.SMOKE_TEST_SCRIPT != ''

@@ -67,6 +67,19 @@
 * schedule release ([bcab221](https://github.com/dargmuesli/github-actions/commit/bcab221e2625532e0ddaf5c1f37ab316d3c5d9c4))
 * schedule release ([361d73e](https://github.com/dargmuesli/github-actions/commit/361d73ed70f659a41d20354440cf8c27c819454f))
 * schedule release ([380347b](https://github.com/dargmuesli/github-actions/commit/380347be49e19ea2b2a806c88dca106399d86c0d))
+
+## [5.11.3](https://github.com/dargmuesli/github-actions/compare/5.11.2...5.11.3) (2026-12-07)
+
+### Bug Fixes
+
+* **release:** skip app token without private key ([#135](https://github.com/dargmuesli/github-actions/issues/135)) ([c3f6336](https://github.com/dargmuesli/github-actions/commit/c3f633697944e374fb6e057f192ed466d8aaf2bf))
+
+## [5.11.2](https://github.com/dargmuesli/github-actions/compare/5.11.1...5.11.2) (2026-12-04)
+
+### Bug Fixes
+
+* **docker:** always publish the major tag ([#133](https://github.com/dargmuesli/github-actions/issues/133)) ([def9dd2](https://github.com/dargmuesli/github-actions/commit/def9dd236bba5d3c74c975eaaf5f2acf3035a8b5))
+
 ## [5.11.1](https://github.com/dargmuesli/github-actions/compare/5.11.0...5.11.1) (2026-11-27)
 
 ### Bug Fixes
