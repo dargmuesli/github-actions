@@ -1,3 +1,9 @@
+## [5.11.3](https://github.com/dargmuesli/github-actions/compare/5.11.2...5.11.3) (2026-12-07)
+
+### Bug Fixes
+
+* **release:** skip app token without private key ([#135](https://github.com/dargmuesli/github-actions/issues/135)) ([c3f6336](https://github.com/dargmuesli/github-actions/commit/c3f633697944e374fb6e057f192ed466d8aaf2bf))
+
 ## [5.11.2](https://github.com/dargmuesli/github-actions/compare/5.11.1...5.11.2) (2026-12-04)
 
 ### Bug Fixes
