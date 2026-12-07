@@ -1,0 +1,36 @@
+name: Comment (preview)
+
+permissions: {}
+
+on:
+  workflow_call:
+    inputs:
+      URL:
+        required: true
+        type: string
+
+jobs:
+  comment:
+    name: Comment
+    if: github.event_name == 'pull_request'
+    permissions:
+      pull-requests: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create or update preview comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MARKER: '<!-- dargmuesli/github-actions comment-preview -->'
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
+          REPOSITORY: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          URL: ${{ inputs.URL }}
+        run: |
+          body="$MARKER
+          Preview of $SHA is available at $URL"
+          id=$(gh api --paginate "repos/$REPOSITORY/issues/$PULL_REQUEST/comments" --jq ".[] | select(.body | startswith(\"$MARKER\")) | .id" | head -n 1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$REPOSITORY/issues/comments/$id" --field body="$body" > /dev/null
+          else
+            gh api --method POST "repos/$REPOSITORY/issues/$PULL_REQUEST/comments" --field body="$body" > /dev/null
+          fi
