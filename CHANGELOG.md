@@ -1,3 +1,9 @@
+## [5.11.4](https://github.com/dargmuesli/github-actions/compare/5.11.3...5.11.4) (2026-12-13)
+
+### Bug Fixes
+
+* **image-scan:** fail on digest lookup error ([#140](https://github.com/dargmuesli/github-actions/issues/140)) ([1b55495](https://github.com/dargmuesli/github-actions/commit/1b554953fc3a5a4a5d00a57653e17e2be35c9f13))
+
 ## [5.11.3](https://github.com/dargmuesli/github-actions/compare/5.11.2...5.11.3) (2026-12-07)
 
 ### Bug Fixes
