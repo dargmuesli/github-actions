@@ -67,10 +67,12 @@ jobs:
         if: steps.scan.outputs.ids != ''
         env:
           DOCKERFILE: ${{ inputs.DOCKERFILE }}
+        # Without pipefail a failed registry lookup wrote an empty digest into the Dockerfile and released it.
+        shell: bash
         run: |
           { grep -oE '^FROM[[:space:]]+[^[:space:]]+@sha256:[0-9a-f]{64}' "$DOCKERFILE" || true; } | awk '{ print $2 }' | sort -u | while read -r reference; do
             image="${reference%@*}"
-            digest="$(docker buildx imagetools inspect "$image" --format '{{json .Manifest}}' | jq -r .digest)"
+            digest="$(docker buildx imagetools inspect "$image" --format '{{json .Manifest}}' | jq -er .digest)"
             sed -i "s|$reference|$image@$digest|g" "$DOCKERFILE"
           done
           if git diff --quiet "$DOCKERFILE"; then
