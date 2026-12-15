@@ -23,7 +23,7 @@ on:
       IMAGE_ID_SUFFIX:
         type: string
       LINT:
-        default: false
+        default: true
         type: boolean
       PLATFORMS:
         default: linux/amd64
