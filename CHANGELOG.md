@@ -1,3 +1,13 @@
+## [6.0.0-beta.11](https://github.com/dargmuesli/github-actions/compare/6.0.0-beta.10...6.0.0-beta.11) (2026-12-15)
+
+### Features
+
+* **docker:** add dockerfile linting input ([#142](https://github.com/dargmuesli/github-actions/issues/142)) ([89a9b5f](https://github.com/dargmuesli/github-actions/commit/89a9b5fb3d4f2d91da71f829ff0c727877e37700))
+
+### Bug Fixes
+
+* **image-scan:** fail on digest lookup error ([#140](https://github.com/dargmuesli/github-actions/issues/140)) ([1b55495](https://github.com/dargmuesli/github-actions/commit/1b554953fc3a5a4a5d00a57653e17e2be35c9f13))
+
 ## [6.0.0-beta.10](https://github.com/dargmuesli/github-actions/compare/6.0.0-beta.9...6.0.0-beta.10) (2026-12-07)
 
 ### Bug Fixes
