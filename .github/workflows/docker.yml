@@ -22,6 +22,9 @@ on:
         type: string
       IMAGE_ID_SUFFIX:
         type: string
+      LINT:
+        default: false
+        type: boolean
       PLATFORMS:
         default: linux/amd64
         type: string
@@ -64,7 +67,7 @@ jobs:
       - name: Create app token
         id: app-token
         if: inputs.GH_APP_ID != '' && env.HAS_GH_APP_PRIVATE_KEY == 'true'
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ inputs.GH_APP_ID }}
           permission-contents: write
@@ -83,6 +86,26 @@ jobs:
         with:
           # GitHub-hosted runners are discarded after the job, so removing the builder only costs up to a minute there
           cleanup: ${{ runner.environment != 'github-hosted' }}
+
+      # Build checks only warn during a regular build, while `check` fails on any violation. Projects opt out of a single
+      # check with a `# check=skip=<rule>` directive in their Dockerfile.
+      - name: Check Dockerfile
+        if: inputs.LINT
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          build-args: |
+            ${{ inputs.BUILD_ARGUMENTS }}
+          builder: ${{ steps.buildx.outputs.name }}
+          call: check
+          context: ${{ inputs.CONTEXT || '.' }}
+
+      # Projects silence a single finding with `# hadolint ignore=<rule>` above the instruction or a whole rule in a
+      # `.hadolint.yaml` at their root.
+      - name: Lint Dockerfile
+        if: inputs.LINT
+        uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
+        with:
+          dockerfile: ${{ inputs.CONTEXT || '.' }}/Dockerfile
 
       - name: Registry login
         if: ${{ !startsWith(github.ref, 'refs/pull/') }}

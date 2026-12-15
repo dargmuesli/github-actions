@@ -91,6 +91,18 @@
 * schedule release ([361d73e](https://github.com/dargmuesli/github-actions/commit/361d73ed70f659a41d20354440cf8c27c819454f))
 * schedule release ([380347b](https://github.com/dargmuesli/github-actions/commit/380347be49e19ea2b2a806c88dca106399d86c0d))
 
+## [5.12.0](https://github.com/dargmuesli/github-actions/compare/5.11.4...5.12.0) (2026-12-15)
+
+### Features
+
+* **docker:** add dockerfile linting input ([#142](https://github.com/dargmuesli/github-actions/issues/142)) ([89a9b5f](https://github.com/dargmuesli/github-actions/commit/89a9b5fb3d4f2d91da71f829ff0c727877e37700))
+
+## [5.11.4](https://github.com/dargmuesli/github-actions/compare/5.11.3...5.11.4) (2026-12-13)
+
+### Bug Fixes
+
+* **image-scan:** fail on digest lookup error ([#140](https://github.com/dargmuesli/github-actions/issues/140)) ([1b55495](https://github.com/dargmuesli/github-actions/commit/1b554953fc3a5a4a5d00a57653e17e2be35c9f13))
+
 ## [5.11.3](https://github.com/dargmuesli/github-actions/compare/5.11.2...5.11.3) (2026-12-07)
 
 ### Bug Fixes

@@ -35,7 +35,7 @@ jobs:
       - name: Create app token
         id: app-token
         if: inputs.GH_APP_ID != '' || vars.GH_APP_ID != ''
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ inputs.GH_APP_ID || vars.GH_APP_ID }}
           permission-contents: write
@@ -67,10 +67,12 @@ jobs:
         if: steps.scan.outputs.ids != ''
         env:
           DOCKERFILE: ${{ inputs.DOCKERFILE }}
+        # Without pipefail a failed registry lookup wrote an empty digest into the Dockerfile and released it.
+        shell: bash
         run: |
           { grep -oE '^FROM[[:space:]]+[^[:space:]]+@sha256:[0-9a-f]{64}' "$DOCKERFILE" || true; } | awk '{ print $2 }' | sort -u | while read -r reference; do
             image="${reference%@*}"
-            digest="$(docker buildx imagetools inspect "$image" --format '{{json .Manifest}}' | jq -r .digest)"
+            digest="$(docker buildx imagetools inspect "$image" --format '{{json .Manifest}}' | jq -er .digest)"
             sed -i "s|$reference|$image@$digest|g" "$DOCKERFILE"
           done
           if git diff --quiet "$DOCKERFILE"; then
@@ -79,7 +81,7 @@ jobs:
 
       - name: Release
         if: steps.scan.outputs.ids != ''
-        uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
           commit_message: |
             fix(docker): refresh base images
