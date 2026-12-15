@@ -1,3 +1,13 @@
+## [6.0.0-beta.12](https://github.com/dargmuesli/github-actions/compare/6.0.0-beta.11...6.0.0-beta.12) (2026-12-15)
+
+### ⚠ BREAKING CHANGES
+
+* **docker:** lint dockerfiles by default (#143)
+
+### Features
+
+* **docker:** lint dockerfiles by default ([#143](https://github.com/dargmuesli/github-actions/issues/143)) ([d18efb4](https://github.com/dargmuesli/github-actions/commit/d18efb426a93c32cf150a53b97450e7720fa1646))
+
 ## [6.0.0-beta.11](https://github.com/dargmuesli/github-actions/compare/6.0.0-beta.10...6.0.0-beta.11) (2026-12-15)
 
 ### Features
