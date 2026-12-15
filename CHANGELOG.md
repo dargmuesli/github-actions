@@ -1,3 +1,9 @@
+## [5.12.0](https://github.com/dargmuesli/github-actions/compare/5.11.4...5.12.0) (2026-12-15)
+
+### Features
+
+* **docker:** add dockerfile linting input ([#142](https://github.com/dargmuesli/github-actions/issues/142)) ([89a9b5f](https://github.com/dargmuesli/github-actions/commit/89a9b5fb3d4f2d91da71f829ff0c727877e37700))
+
 ## [5.11.4](https://github.com/dargmuesli/github-actions/compare/5.11.3...5.11.4) (2026-12-13)
 
 ### Bug Fixes
