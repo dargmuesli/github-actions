@@ -51,7 +51,7 @@ jobs:
       - name: Create app token
         id: app-token
         if: inputs.GH_APP_ID != '' && env.HAS_GH_APP_PRIVATE_KEY == 'true'
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ inputs.GH_APP_ID }}
           permission-contents: write
@@ -67,7 +67,7 @@ jobs:
           # fork pull requests carry no secrets, so on a dry run fall back to the read-only github token, which suffices, as a dry run never pushes
           token: ${{ steps.app-token.outputs.token || secrets.PERSONAL_ACCESS_TOKEN || (inputs.DRY_RUN && github.token) || '' }} # will be used to push git commits too, allows to work around branch protection if the app is in the bypass list
 
-      - uses: awalsh128/cache-apt-pkgs-action@9b0ebd2696a96af6cadc7d8863f1facc97353a82 # v2.0.4
+      - uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
         if: inputs.APT_PACKAGES != ''
         with:
           packages: ${{ inputs.APT_PACKAGES }}
