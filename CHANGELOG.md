@@ -1,3 +1,9 @@
+## [5.12.1](https://github.com/dargmuesli/github-actions/compare/5.12.0...5.12.1) (2026-12-23)
+
+### Bug Fixes
+
+* schedule release ([c369e4d](https://github.com/dargmuesli/github-actions/commit/c369e4d8604aabe34beb899aa2c25a2c7db8bac6))
+
 ## [5.12.0](https://github.com/dargmuesli/github-actions/compare/5.11.4...5.12.0) (2026-12-15)
 
 ### Features
