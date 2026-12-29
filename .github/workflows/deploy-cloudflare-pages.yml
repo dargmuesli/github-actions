@@ -26,17 +26,26 @@ jobs:
       contents: read
       deployments: write
     runs-on: ubuntu-latest
+    env:
+      SKIP: ${{ github.event_name == 'pull_request' && secrets.CLOUDFLARE_API_TOKEN == '' }} # step conditions cannot read secrets; dependabot and fork pull requests get none, so they have no preview, while a push without the token must still fail
     steps:
+      - name: Report skipped deployment
+        if: env.SKIP == 'true'
+        run: echo "::notice::Nothing was deployed, as this pull request has no access to the Cloudflare API token."
       - name: Download build artifact
+        if: env.SKIP != 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: build-artifact
       - name: Extract build artifact
+        if: env.SKIP != 'true'
         run: |
           tar -xzvf build-artifact.tar
       - name: Install Wrangler v4
+        if: env.SKIP != 'true'
         run: npm install --save-dev wrangler@4
       - name: Publish to Cloudflare Pages
+        if: env.SKIP != 'true'
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
           accountId: ${{ inputs.ACCOUNT_ID }}
