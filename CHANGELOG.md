@@ -1,3 +1,9 @@
+## [5.12.2](https://github.com/dargmuesli/github-actions/compare/5.12.1...5.12.2) (2026-12-29)
+
+### Bug Fixes
+
+* **cloudflare:** skip deployment without token ([#145](https://github.com/dargmuesli/github-actions/issues/145)) ([ad68d01](https://github.com/dargmuesli/github-actions/commit/ad68d01b9f242c3b9d97da7d206b9292b4ff2287))
+
 ## [5.12.1](https://github.com/dargmuesli/github-actions/compare/5.12.0...5.12.1) (2026-12-23)
 
 ### Bug Fixes
